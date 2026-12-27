@@ -1,0 +1,145 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LUCKY JET SPACE</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:radial-gradient(ellipse at top,#492078,#10091d 65%,#080510);
+ color:white;font-family:Arial,sans-serif;min-height:100vh;
+}
+.app{max-width:440px;margin:auto;padding:22px 18px;text-align:center}
+.top{display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:25px;font-weight:900;letter-spacing:2px;color:#e3c2ff;text-shadow:0 0 18px #a33cff}
+.online{font-size:10px;color:#65ffb0;border:1px solid #287b55;padding:7px 10px;border-radius:20px}
+.subtitle{color:#9e83bd;font-size:10px;letter-spacing:4px;margin-top:8px}
+.hero{
+ height:230px;margin-top:24px;border:1px solid #66349a;border-radius:25px;
+ background:radial-gradient(circle at 50% 85%,#7131b2,transparent 55%),linear-gradient(#211036,#12091f);
+ position:relative;overflow:hidden;box-shadow:0 0 30px #7026a044;
+}
+.stars{position:absolute;inset:0;background-image:radial-gradient(white 1px,transparent 1px);background-size:35px 35px;opacity:.5}
+.pilot{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:90px;filter:drop-shadow(0 0 18px #b75aff);transition:all 1.5s}
+.pilot.fly{top:-30%;transform:translate(-50%,-50%) rotate(-20deg)}
+.label{color:#bda4d7;font-size:12px;margin-top:24px}
+.number{
+ font-size:55px;font-weight:900;color:#e4baff;margin:12px 0;
+ text-shadow:0 0 25px #a43dff;
+}
+button{
+ width:100%;padding:18px;border:0;border-radius:14px;
+ font-size:16px;font-weight:900;color:white;cursor:pointer;
+ background:linear-gradient(100deg,#8129d6,#c15aff);
+ box-shadow:0 0 22px #a13cff55;margin-top:12px;
+}
+button:disabled{opacity:.5}
+.play{
+ background:linear-gradient(100deg,#f09b24,#ffca53);
+ color:#291438;margin-top:15px;
+}
+.panel{
+ margin-top:20px;padding:17px;border-radius:17px;
+ background:#1b102b;border:1px solid #493064;
+}
+.panel h3{font-size:13px;color:#d9b8ff;margin:0 0 13px}
+.history{display:flex;justify-content:center;flex-wrap:wrap;gap:8px}
+.item{background:#35204d;border:1px solid #71419b;padding:9px 12px;border-radius:10px;color:#e6c9ff;font-weight:bold}
+.note{font-size:10px;color:#8e7ba5;line-height:1.6;margin:20px 5px}
+</style>
+</head>
+<body>
+<div class="app">
+ <div class="top">
+  <div class="logo">🚀 LUCKY JET</div>
+  <div class="online">● ONLINE</div>
+ </div>
+ <div class="subtitle">SPACE EXPERIENCE</div>
+
+ <div class="hero">
+  <div class="stars"></div>
+  <div class="pilot" id="pilot">🧑‍🚀🚀</div>
+ </div>
+
+ <div class="label" id="status">ПИЛОТ ГОТОВ К ЗАПУСКУ</div>
+ <div class="number" id="number">READY</div>
+
+ <button id="generate">⚡ СГЕНЕРИРОВАТЬ ЧИСЛО</button>
+ <button class="play" id="play">ИГРАТЬ 🚀</button>
+
+ <div class="panel">
+  <h3>📊 ПОСЛЕДНИЕ РЕЗУЛЬТАТЫ</h3>
+  <div class="history" id="history">
+   <span style="color:#927ca8;font-size:12px">История пока пустая</span>
+  </div>
+ </div>
+
+ <div class="note">
+  🎲 Случайные развлекательные значения.
+  Они не являются прогнозами или сигналами для азартных игр.
+ </div>
+</div>
+
+<script>
+const tg=window.Telegram?.WebApp;
+tg?.ready();
+tg?.expand();
+
+// Здесь можно указать ссылку на свой информационный ресурс.
+const PLAY_URL = "https://w-one973.com/v3/lucky-jet-updated?p=wrfh";
+
+const pilot=document.getElementById("pilot");
+const number=document.getElementById("number");
+const status=document.getElementById("status");
+const generate=document.getElementById("generate");
+const historyBox=document.getElementById("history");
+const play=document.getElementById("play");
+
+let history=[];
+
+generate.onclick=()=>{
+ generate.disabled=true;
+ pilot.classList.remove("fly");
+ void pilot.offsetWidth;
+ number.textContent="...";
+ status.textContent="🚀 ПОЛЁТ НАЧИНАЕТСЯ";
+
+ setTimeout(()=>pilot.classList.add("fly"),150);
+
+ setTimeout(()=>{
+  const value=(1+Math.random()*99).toFixed(2);
+  number.textContent=value+"x";
+  status.textContent="✨ СЛУЧАЙНЫЙ РЕЗУЛЬТАТ";
+
+  history.unshift(value+"x");
+  history=history.slice(0,10);
+  historyBox.innerHTML="";
+  history.forEach(v=>{
+   const el=document.createElement("span");
+   el.className="item";
+   el.textContent=v;
+   historyBox.appendChild(el);
+  });
+  generate.disabled=false;
+ },1700);
+
+ setTimeout(()=>pilot.classList.remove("fly"),2600);
+};
+
+play.onclick=()=>{
+ if(PLAY_URL==="https://w-one973.com/v3/lucky-jet-updated?p=wrfh"){
+  alert("Сначала укажи ссылку на свой информационный ресурс в коде.");
+  return;
+ }
+ if(tg?.openTelegramLink && PLAY_URL.includes("t.me/")){
+  tg.openTelegramLink(PLAY_URL);
+ }else{
+  window.open(PLAY_URL,"_blank");
+ }
+};
+</script>
+</body>
+</html>
