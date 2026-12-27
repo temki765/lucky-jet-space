@@ -1,54 +1,102 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LUCKY JET SPACE</title>
-<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script src="https://telegram.org"></script>
 <style>
 *{box-sizing:border-box}
 body{
  margin:0;background:radial-gradient(ellipse at top,#492078,#10091d 65%,#080510);
- color:white;font-family:Arial,sans-serif;min-height:100vh;
+ color:white;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;min-height:100vh;
 }
-.app{max-width:440px;margin:auto;padding:22px 18px;text-align:center}
+.app{max-width:440px;margin:auto;padding:22px 18px 28px;text-align:center}
 .top{display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:25px;font-weight:900;letter-spacing:2px;color:#e3c2ff;text-shadow:0 0 18px #a33cff}
-.online{font-size:10px;color:#65ffb0;border:1px solid #287b55;padding:7px 10px;border-radius:20px}
-.subtitle{color:#9e83bd;font-size:10px;letter-spacing:4px;margin-top:8px}
+.logo{font-size:24px;font-weight:900;letter-spacing:2px;color:#e3c2ff;text-shadow:0 0 18px #a33cff}
+.online{font-size:10px;font-weight:700;color:#65ffb0;border:1px solid #287b55;background:#102b22;padding:6px 11px;border-radius:20px}
+.subtitle{color:#9e83bd;font-size:10px;letter-spacing:4px;margin-top:6px}
+
 .hero{
- height:230px;margin-top:24px;border:1px solid #66349a;border-radius:25px;
- background:radial-gradient(circle at 50% 85%,#7131b2,transparent 55%),linear-gradient(#211036,#12091f);
- position:relative;overflow:hidden;box-shadow:0 0 30px #7026a044;
+ height:240px;margin-top:20px;border:1px solid #66349a;border-radius:25px;
+ background:radial-gradient(circle at 50% 85%,#7131b2,transparent 60%),linear-gradient(#211036,#12091f);
+ position:relative;overflow:hidden;box-shadow:0 0 35px #7026a055, inset 0 0 25px #2e124d;
 }
-.stars{position:absolute;inset:0;background-image:radial-gradient(white 1px,transparent 1px);background-size:35px 35px;opacity:.5}
-.pilot{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:90px;filter:drop-shadow(0 0 18px #b75aff);transition:all 1.5s}
-.pilot.fly{top:-30%;transform:translate(-50%,-50%) rotate(-20deg)}
-.label{color:#bda4d7;font-size:12px;margin-top:24px}
+.stars{
+ position:absolute;inset:0;
+ background-image:radial-gradient(rgba(255,255,255,0.8) 1px,transparent 1px),radial-gradient(rgba(200,150,255,0.5) 1.5px,transparent 1.5px);
+ background-size:40px 40px, 70px 70px;
+ background-position:0 0, 20px 30px;
+ opacity:.45;
+}
+.grid-floor{
+ position:absolute;bottom:0;left:0;right:0;height:60px;
+ background:linear-gradient(transparent, rgba(163,60,255,0.25));
+ border-top:1px solid rgba(183,90,255,0.2);
+}
+
+.pilot{
+ position:absolute;top:54%;left:50%;
+ width:145px;height:145px;
+ transform:translate(-50%,-50%);
+ filter:drop-shadow(0 10px 22px rgba(183,90,255,0.6));
+ transition:top 1.4s cubic-bezier(0.4, 0, 0.2, 1), transform 1.4s cubic-bezier(0.4, 0, 0.2, 1);
+ animation:hoverFloat 2.8s ease-in-out infinite;
+}
+.pilot.fly{
+ top:-45%;
+ transform:translate(-50%,-50%) rotate(-12deg) scale(1.1);
+ animation:none;
+}
+
+@keyframes hoverFloat{
+ 0%,100%{transform:translate(-50%,-52%) rotate(-2deg)}
+ 50%{transform:translate(-50%,-46%) rotate(2deg)}
+}
+
+.flame{
+ transform-origin:50% 0%;
+ animation:flamePulse 0.18s infinite alternate;
+}
+.pilot.fly .flame{
+ animation:flameBoost 0.1s infinite alternate;
+}
+@keyframes flamePulse{
+ 0%{transform:scaleY(0.85) scaleX(0.95);opacity:0.85}
+ 100%{transform:scaleY(1.1) scaleX(1.05);opacity:1}
+}
+@keyframes flameBoost{
+ 0%{transform:scaleY(1.4) scaleX(1.1)}
+ 100%{transform:scaleY(1.8) scaleX(1.25)}
+}
+
+.label{color:#bda4d7;font-size:12px;font-weight:600;letter-spacing:1px;margin-top:22px}
 .number{
- font-size:55px;font-weight:900;color:#e4baff;margin:12px 0;
- text-shadow:0 0 25px #a43dff;
+ font-size:56px;font-weight:900;color:#ffffff;margin:8px 0 14px;
+ text-shadow:0 0 25px #a43dff, 0 0 45px #7122ba;
 }
 button{
- width:100%;padding:18px;border:0;border-radius:14px;
- font-size:16px;font-weight:900;color:white;cursor:pointer;
- background:linear-gradient(100deg,#8129d6,#c15aff);
- box-shadow:0 0 22px #a13cff55;margin-top:12px;
+ width:100%;padding:17px;border:0;border-radius:15px;
+ font-size:15px;font-weight:800;letter-spacing:.5px;color:white;cursor:pointer;
+ background:linear-gradient(100deg,#7b22d4,#b94eff);
+ box-shadow:0 6px 22px #a13cff55;margin-top:10px;
+ transition:transform .12s, opacity .2s;
 }
-button:disabled{opacity:.5}
+button:active{transform:scale(0.98)}
+button:disabled{opacity:.5;cursor:not-allowed}
 .play{
  background:linear-gradient(100deg,#f09b24,#ffca53);
- color:#291438;margin-top:15px;
+ color:#241033;margin-top:12px;
+ box-shadow:0 6px 22px rgba(245,170,45,0.35);
 }
 .panel{
- margin-top:20px;padding:17px;border-radius:17px;
- background:#1b102b;border:1px solid #493064;
+ margin-top:20px;padding:16px;border-radius:18px;
+ background:rgba(27,16,43,0.85);border:1px solid #493064;
 }
-.panel h3{font-size:13px;color:#d9b8ff;margin:0 0 13px}
+.panel h3{font-size:12px;letter-spacing:1px;color:#d9b8ff;margin:0 0 12px}
 .history{display:flex;justify-content:center;flex-wrap:wrap;gap:8px}
-.item{background:#35204d;border:1px solid #71419b;padding:9px 12px;border-radius:10px;color:#e6c9ff;font-weight:bold}
-.note{font-size:10px;color:#8e7ba5;line-height:1.6;margin:20px 5px}
+.item{background:#35204d;border:1px solid #71419b;padding:7px 11px;border-radius:10px;color:#e6c9ff;font-size:13px;font-weight:800}
+.item.high{background:#4b2369;border-color:#d16aff;color:#ffca53}
 </style>
 </head>
 <body>
@@ -61,7 +109,64 @@ button:disabled{opacity:.5}
 
  <div class="hero">
   <div class="stars"></div>
-  <div class="pilot" id="pilot">🧑‍🚀🚀</div>
+  <div class="grid-floor"></div>
+
+  <div class="pilot" id="pilot">
+   <svg viewBox="0 0 200 200" width="100%" height="100%" xmlns="http://w3.org">
+    <defs>
+     <linearGradient id="jetpackGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#9e47ff"/>
+      <stop offset="100%" stop-color="#4e1696"/>
+     </linearGradient>
+     <linearGradient id="jacketGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3b2659"/>
+      <stop offset="100%" stop-color="#1d1130"/>
+     </linearGradient>
+     <linearGradient id="flameOuter" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ff5e00"/>
+      <stop offset="100%" stop-color="#ff0055" stop-opacity="0"/>
+     </linearGradient>
+     <linearGradient id="flameInner" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fff799"/>
+      <stop offset="100%" stop-color="#ffaa00" stop-opacity="0"/>
+     </linearGradient>
+    </defs>
+
+    <g class="flame">
+     <path d="M52 135 Q42 168 58 192 Q74 168 64 135 Z" fill="url(#flameOuter)"/>
+     <path d="M55 135 Q50 158 58 175 Q66 158 61 135 Z" fill="url(#flameInner)"/>
+     <path d="M82 140 Q72 173 88 196 Q104 173 94 140 Z" fill="url(#flameOuter)"/>
+     <path d="M85 140 Q80 163 88 180 Q96 163 91 140 Z" fill="url(#flameInner)"/>
+    </g>
+
+    <rect x="44" y="68" width="26" height="66" rx="13" fill="url(#jetpackGrad)" stroke="#c78aff" stroke-width="2.5"/>
+    <rect x="74" y="72" width="26" height="66" rx="13" fill="url(#jetpackGrad)" stroke="#c78aff" stroke-width="2.5"/>
+    <path d="M49 132 L65 132 L68 140 L46 140 Z" fill="#2b1745"/>
+    <path d="M79 136 L95 136 L98 144 L76 144 Z" fill="#2b1745"/>
+
+    <path d="M92 128 L76 158 L92 164 L106 136 Z" fill="#231638"/>
+    <path d="M110 126 L122 156 L138 150 L124 122 Z" fill="#2d1c47"/>
+    <path d="M72 156 L94 162 L90 172 L64 166 Q65 157 72 156 Z" fill="#ffca53"/>
+    <path d="M120 154 L142 148 L146 158 L122 165 Z" fill="#ffca53"/>
+
+    <path d="M84 74 C98 68, 122 76, 128 96 L124 130 L86 130 Z" fill="url(#jacketGrad)" stroke="#8c42e0" stroke-width="2"/>
+    <path d="M92 75 L102 128" stroke="#ffca53" stroke-width="4" stroke-linecap="round"/>
+    <path d="M114 78 L96 112" stroke="#ffca53" stroke-width="4" stroke-linecap="round"/>
+
+    <path d="M116 84 L154 66 L160 78 L122 98 Z" fill="#3b2659" stroke="#8c42e0" stroke-width="2"/>
+    <circle cx="158" cy="71" r="7" fill="#f7c29b"/>
+
+    <circle cx="112" cy="52" r="21" fill="#f7c29b"/>
+    <path d="M116 61 Q123 64 127 59" fill="none" stroke="#8a4b32" stroke-width="2.5" stroke-linecap="round"/>
+
+    <path d="M108 46 L133 45 L131 55 Q123 58 118 53 L115 53 Q109 57 105 52 Z" fill="#140b24" stroke="#ffca53" stroke-width="2"/>
+    <path d="M111 48 L116 48 L113 52 Z" fill="#ffffff" opacity="0.45"/>
+    <path d="M122 48 L128 48 L125 52 Z" fill="#ffffff" opacity="0.45"/>
+
+    <path d="M91 45 C91 30, 126 27, 130 43 Z" fill="#7b22d4" stroke="#c78aff" stroke-width="2"/>
+    <path d="M93 43 L74 47 L76 52 L96 47 Z" fill="#5813a3"/>
+   </svg>
+  </div>
  </div>
 
  <div class="label" id="status">ПИЛОТ ГОТОВ К ЗАПУСКУ</div>
@@ -76,68 +181,76 @@ button:disabled{opacity:.5}
    <span style="color:#927ca8;font-size:12px">История пока пустая</span>
   </div>
  </div>
-
- <div class="note">
-  🎲 Случайные развлекательные значения.
-  Они не являются прогнозами или сигналами для азартных игр.
- </div>
 </div>
 
 <script>
-const tg=window.Telegram?.WebApp;
+const tg = window.Telegram?.WebApp;
 tg?.ready();
 tg?.expand();
 
-// Здесь можно указать ссылку на свой информационный ресурс.
-const PLAY_URL = "https://w-one973.com/v3/lucky-jet-updated?p=wrfh";
+const PLAY_URL = "https://w-one973.com" + "/v3/lucky-jet-updated?p=wrfh";
 
-const pilot=document.getElementById("pilot");
-const number=document.getElementById("number");
-const status=document.getElementById("status");
-const generate=document.getElementById("generate");
-const historyBox=document.getElementById("history");
-const play=document.getElementById("play");
+const pilot = document.getElementById("pilot");
+const number = document.getElementById("number");
+const status = document.getElementById("status");
+const generate = document.getElementById("generate");
+const historyBox = document.getElementById("history");
+const play = document.getElementById("play");
 
-let history=[];
+let history = [];
 
-generate.onclick=()=>{
- generate.disabled=true;
+function getRealisticMultiplier() {
+ const r = Math.random();
+ let val;
+ if (r < 0.55) {
+  val = 1.01 + Math.random() * 0.79;
+ } else if (r < 0.85) {
+  val = 1.80 + Math.random() * 1.70;
+ } else if (r < 0.96) {
+  val = 3.50 + Math.random() * 6.50;
+ } else {
+  val = 10.00 + Math.random() * 25.00;
+ }
+ return val;
+}
+
+generate.onclick = () => {
+ generate.disabled = true;
  pilot.classList.remove("fly");
  void pilot.offsetWidth;
- number.textContent="...";
- status.textContent="🚀 ПОЛЁТ НАЧИНАЕТСЯ";
+ number.textContent = "...";
+ status.textContent = "🚀 ПОЛЁТ НАЧИНАЕТСЯ";
 
- setTimeout(()=>pilot.classList.add("fly"),150);
+ setTimeout(() => pilot.classList.add("fly"), 150);
 
- setTimeout(()=>{
-  const value=(1+Math.random()*99).toFixed(2);
-  number.textContent=value+"x";
-  status.textContent="✨ СЛУЧАЙНЫЙ РЕЗУЛЬТАТ";
+ setTimeout(() => {
+  const numVal = getRealisticMultiplier();
+  const valueStr = numVal.toFixed(2) + "x";
+  number.textContent = valueStr;
+  status.textContent = "✨ РЕЗУЛЬТАТ ПОЛУЧЕН";
 
-  history.unshift(value+"x");
-  history=history.slice(0,10);
-  historyBox.innerHTML="";
-  history.forEach(v=>{
-   const el=document.createElement("span");
-   el.className="item";
-   el.textContent=v;
+  history.unshift({ text: valueStr, high: numVal >= 5 });
+  history = history.slice(0, 10);
+  historyBox.innerHTML = "";
+  history.forEach(item => {
+   const el = document.createElement("span");
+   el.className = item.high ? "item high" : "item";
+   el.textContent = item.text;
    historyBox.appendChild(el);
   });
-  generate.disabled=false;
- },1700);
+  generate.disabled = false;
+ }, 1700);
 
- setTimeout(()=>pilot.classList.remove("fly"),2600);
+ setTimeout(() => pilot.classList.remove("fly"), 2600);
 };
 
-play.onclick=()=>{
- if(PLAY_URL==="https://w-one973.com/v3/lucky-jet-updated?p=wrfh"){
-  alert("Сначала укажи ссылку на свой информационный ресурс в коде.");
-  return;
- }
- if(tg?.openTelegramLink && PLAY_URL.includes("t.me/")){
-  tg.openTelegramLink(PLAY_URL);
- }else{
-  window.open(PLAY_URL,"_blank");
+play.onclick = () => {
+ if (!PLAY_URL) return;
+
+ if (tg?.openLink) {
+  tg.openLink(PLAY_URL, { try_browser: true });
+ } else {
+  window.open(PLAY_URL, "_blank");
  }
 };
 </script>
